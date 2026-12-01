@@ -36,7 +36,7 @@ export default function Process() {
       <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1fr_1.2fr]">
         <div className="md:sticky md:top-32 md:self-start">
           <p className="kicker mb-3 text-signal">Process</p>
-          <h2 className="display text-[clamp(2.2rem,5vw,4.5rem)] text-charcoal">From survey to handover.</h2>
+          <h2 data-reveal className="display text-[clamp(2.2rem,5vw,4.5rem)] text-charcoal">From survey to handover.</h2>
           <p className="placeholder-tag mt-5 inline-block text-steel">[CONFIRM: process steps with client]</p>
         </div>
         <ol className="pr-list relative pl-10">

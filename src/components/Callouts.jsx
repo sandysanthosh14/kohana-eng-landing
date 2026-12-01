@@ -16,14 +16,14 @@ export default function Callouts({ vb = [900, 520], items }) {
               transform: `translate(${it.align === 'right' ? '-100%' : '0'}, -50%)`,
             }}
           >
-            <div className={`co-label w-[6.8rem] text-[11px] leading-tight text-charcoal ${it.align === 'right' ? 'pr-2 text-right' : 'pl-2'}`}>
+            <div className={`co-label w-[6.8rem] text-[11px] leading-tight text-white ${it.align === 'right' ? 'pr-2 text-right' : 'pl-2'}`}>
               <b className="display block text-[12px] tracking-wide">{it.title}</b>
               <span className="text-steel">{it.sub}</span>
             </div>
           </div>
         ))}
       </div>
-      <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[11px] text-charcoal md:hidden">
+      <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[11px] text-white md:hidden">
         {items.map((it, i) => (
           <li key={it.id} className="co-legend flex items-baseline gap-2">
             <span className="display text-signal">{i + 1}</span>

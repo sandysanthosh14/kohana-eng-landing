@@ -31,7 +31,7 @@ export default function Safety() {
     <section id="safety" ref={root} className="bg-mist px-5 py-24 pl-9 md:px-20 md:py-32">
       <div className="mx-auto max-w-6xl">
         <p className="kicker mb-3 text-signal">Safety and quality</p>
-        <h2 className="display max-w-3xl text-[clamp(2.2rem,5vw,4.5rem)] text-charcoal">Live equipment leaves no room for shortcuts.</h2>
+        <h2 data-reveal className="display max-w-3xl text-[clamp(2.2rem,5vw,4.5rem)] text-charcoal">Live equipment leaves no room for shortcuts.</h2>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CARDS.map(([t, d]) => (
             <div key={t} className="sf-card rounded-2xl border border-charcoal/10 bg-white p-6">

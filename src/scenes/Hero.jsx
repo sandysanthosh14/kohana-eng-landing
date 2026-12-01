@@ -14,7 +14,7 @@ const Tower = ({ x, y, s, c }) => (
 );
 
 function FarLayer() {
-  const c = '#aeb3ba';
+  const c = '#2d3136';
   return (
     <svg className="hero-art absolute inset-0 h-full w-full" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs>
@@ -145,8 +145,8 @@ export default function Hero({ ready }) {
   }, [ready]);
 
   return (
-    <section id="top" ref={root} className="relative h-[100svh] min-h-[640px] overflow-hidden bg-white text-charcoal">
-      <div className="hero-l1 absolute inset-0"><PhotoBg name="hero.jpg" opacity={0.8} className="grayscale contrast-110" /><div className="absolute inset-0 bg-gradient-to-b from-white/70 via-white/10 to-white/60" /><FarLayer /></div>
+    <section id="top" ref={root} className="relative h-[100svh] min-h-[640px] overflow-hidden bg-charcoal text-white">
+      <div className="hero-l1 absolute inset-0"><PhotoBg name="hero.jpg" opacity={0.7} className="grayscale-[.35] contrast-125 saturate-75" /><div className="absolute inset-0 bg-gradient-to-b from-charcoal/80 via-charcoal/30 to-charcoal/90" /><FarLayer /></div>
       <div className="hero-l2 absolute inset-0"><MidLayer /></div>
 
       {/* the red power line starts here */}
@@ -156,7 +156,7 @@ export default function Hero({ ready }) {
       </svg>
 
       <div className="hero-l3 absolute inset-0"><NearLayer /></div>
-      <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/70 to-white/0" />
+      <div className="absolute inset-0 bg-gradient-to-r from-charcoal/95 via-charcoal/60 to-charcoal/0" /><div className="pointer-events-none absolute inset-0 bg-signal/10 mix-blend-multiply" />
 
       <div className="hero-content relative z-10 flex h-full flex-col justify-center px-6 pl-10 pt-16 md:px-20">
         <p className="hero-fade kicker mb-5 text-signal">Kohana Engineering Private Limited</p>
@@ -164,7 +164,7 @@ export default function Hero({ ready }) {
         <h1 className="hero-h display max-w-5xl text-[clamp(2.1rem,9vw,8.2rem)]">
           Powering<br />What Matters
         </h1>
-        <p className="hero-fade mt-6 max-w-xl text-base leading-relaxed text-charcoal/70 md:text-lg">
+        <p className="hero-fade mt-6 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">
           Installation and testing of high-voltage transformers, switchgear, GIS switchgear and LV switchboards.
         </p>
         <div className="hero-fade mt-8">
@@ -183,7 +183,7 @@ export default function Hero({ ready }) {
         </div>
       </div>
 
-      <div className="hero-cue absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-charcoal/60 md:flex" aria-hidden="true">
+      <div className="hero-cue absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-white/60 md:flex" aria-hidden="true">
         Scroll
         <i className="block h-10 w-px bg-signal" />
       </div>

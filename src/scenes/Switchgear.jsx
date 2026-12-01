@@ -34,7 +34,7 @@ function Panel({ i }) {
           <path d="M30 92 L36 85" stroke="#8A9099" />
           <rect x="58" y="84" width="24" height="16" rx="2" stroke="#8A9099" />
           <circle cx="22" cy="130" r="5" fill="#EE2400" stroke="none" />
-          <circle cx="40" cy="130" r="5" fill="#ffffff" stroke="#8A9099" />
+          <circle cx="40" cy="130" r="5" fill="#1B1D1F" stroke="#8A9099" />
         </g>
         <g transform="translate(0 334)">
           <g className="sg-bot">
@@ -55,7 +55,7 @@ function Panel({ i }) {
 function SwitchgearArt() {
   return (
     <svg viewBox="0 0 900 520" className="block h-auto w-full" role="img" aria-label="Exploded line illustration of five switchgear panels showing busbar, breaker and cable compartments">
-      <g fill="#ffffff" stroke="#1B1D1F" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+      <g fill="rgba(20,22,23,0.72)" stroke="#E4E7EA" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
         <path d="M110 490 H790" stroke="#8A9099" opacity=".5" fill="none" />
         {PANELS.map((i) => (
           <Panel key={i} i={i} />

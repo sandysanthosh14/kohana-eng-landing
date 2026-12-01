@@ -65,7 +65,7 @@ export default function Services() {
       <div className="svc-track flex flex-col gap-6 px-5 pb-16 pl-9 pt-24 md:h-full md:w-max md:flex-row md:items-center md:gap-10 md:px-20 md:py-0 md:pt-8">
         <div className="svc-card shrink-0 md:w-[34vw]">
           <p className="kicker mb-3 text-signal">What we do</p>
-          <h2 className="display text-[clamp(2.2rem,5.4vw,5rem)] text-charcoal">Two jobs. Done properly.</h2>
+          <h2 data-reveal className="display text-[clamp(2.2rem,5.4vw,5rem)] text-charcoal">Two jobs. Done properly.</h2>
           <p className="mt-5 max-w-sm text-charcoal/70">Every installation ends with testing. Every test starts with a clean installation.</p>
           <p className="mt-6 hidden text-xs uppercase tracking-[0.3em] text-steel md:block">Keep scrolling →</p>
         </div>

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
-import { gsap, ScrollTrigger } from './lib/gsap';
+import { gsap, ScrollTrigger, SplitText, useGSAP, MQ } from './lib/gsap';
+import Cursor from './components/Cursor';
+import Marquee from './components/Marquee';
 import { lenisRef } from './lib/scroll';
 import Preloader from './components/Preloader';
 import Header from './components/Header';
@@ -44,6 +46,22 @@ export default function App() {
     if (ready) lenis.current?.start();
   }, [ready]);
 
+  // Masked line reveal for every [data-reveal] heading.
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add(MQ.desktop + ', ' + MQ.mobile, () => {
+      gsap.utils.toArray('[data-reveal]').forEach((el) => {
+        SplitText.create(el, {
+          type: 'lines',
+          mask: 'lines',
+          autoSplit: true,
+          onSplit: (self) =>
+            gsap.from(self.lines, { yPercent: 110, duration: 1.1, stagger: 0.12, ease: 'power4.out', scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' } }),
+        });
+      });
+    });
+  });
+
   // Re-measure after fonts and images load.
   useEffect(() => {
     const refresh = () => ScrollTrigger.refresh();
@@ -57,9 +75,11 @@ export default function App() {
       <Preloader onDone={() => setReady(true)} />
       <Header />
       <PowerLine />
+      <Cursor />
       <SideProgress />
       <main>
         <Hero ready={ready} />
+        <Marquee />
         <PowerJourney />
         <div id="scenes">
           <Transformer />

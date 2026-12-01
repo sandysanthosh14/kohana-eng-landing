@@ -30,9 +30,9 @@ export default function SideProgress() {
       <ol className="flex flex-col items-end gap-3">
         {names.map((n, i) => (
           <li key={n} className={`flex items-center gap-3 transition-opacity duration-300 ${i === s.active ? 'opacity-100' : 'opacity-40'}`}>
-            <span className="kicker hidden text-[10px] text-charcoal md:block">{i === s.active ? n : ''}</span>
-            <span className="display text-sm text-charcoal">0{i + 1}</span>
-            <span className={`h-[3px] transition-all duration-300 ${i === s.active ? 'w-8 bg-signal' : 'w-3 bg-charcoal/40'}`} />
+            <span className="kicker hidden text-[10px] text-white md:block">{i === s.active ? n : ''}</span>
+            <span className="display text-sm text-white">0{i + 1}</span>
+            <span className={`h-[3px] transition-all duration-300 ${i === s.active ? 'w-8 bg-signal' : 'w-3 bg-white/60'}`} />
           </li>
         ))}
       </ol>

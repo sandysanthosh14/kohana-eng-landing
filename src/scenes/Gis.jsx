@@ -13,7 +13,7 @@ const items = [
 function Exterior() {
   return (
     <svg viewBox="0 0 900 520" className="gis-ext block h-auto w-full" role="img" aria-label="Line illustration of a gas-insulated switchgear bay, with an x-ray view of the internals">
-      <g fill="#ffffff" stroke="#1B1D1F" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+      <g fill="rgba(20,22,23,0.72)" stroke="#E4E7EA" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
         <path d="M130 490 H770" stroke="#8A9099" opacity=".5" fill="none" />
         <path d="M200 166 V490 M700 166 V490" stroke="#9aa0a8" fill="none" />
         <rect x="150" y="110" width="600" height="56" rx="28" />
@@ -30,7 +30,7 @@ function Exterior() {
         <rect x="640" y="250" width="140" height="190" rx="6" />
         <rect x="654" y="266" width="112" height="70" rx="3" stroke="#9aa0a8" fill="none" />
         <circle cx="672" cy="372" r="6" fill="#EE2400" stroke="none" />
-        <circle cx="694" cy="372" r="6" fill="#ffffff" stroke="#8A9099" />
+        <circle cx="694" cy="372" r="6" fill="#1B1D1F" stroke="#8A9099" />
         <path d="M660 404 H760" stroke="#9aa0a8" fill="none" />
       </g>
     </svg>
@@ -57,10 +57,10 @@ function Interior() {
           <path d="M290 260 L350 260" />
           <path d="M378 260 H450" />
         </g>
-        <path d="M350 260 L372 240" stroke="#1B1D1F" strokeWidth="4" />
-        <circle cx="290" cy="260" r="6" fill="#1B1D1F" stroke="none" />
+        <path d="M350 260 L372 240" stroke="#fff" strokeWidth="4" />
+        <circle cx="290" cy="260" r="6" fill="#fff" stroke="none" />
         {/* spacers (insulators) */}
-        <g stroke="#1B1D1F" strokeWidth="3">
+        <g stroke="#fff" strokeWidth="3">
           {[255, 455, 655].map((x) => (
             <ellipse key={x} cx={x} cy="138" rx="8" ry="24" />
           ))}
@@ -68,7 +68,7 @@ function Interior() {
           <ellipse cx="450" cy="342" rx="26" ry="7" />
         </g>
         {/* interrupter */}
-        <g stroke="#1B1D1F" strokeWidth="3">
+        <g stroke="#fff" strokeWidth="3">
           <rect x="428" y="222" width="44" height="86" rx="8" />
           <path d="M436 268 H464" />
         </g>
@@ -76,7 +76,7 @@ function Interior() {
           <path d="M450 222 V262 M450 276 V308" />
         </g>
         {/* cable stress cone */}
-        <path d="M426 396 H474 M434 410 H466" stroke="#1B1D1F" strokeWidth="3" />
+        <path d="M426 396 H474 M434 410 H466" stroke="#fff" strokeWidth="3" />
       </g>
     </svg>
   );

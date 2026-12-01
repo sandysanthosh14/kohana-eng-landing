@@ -17,7 +17,7 @@ function Cabinet({ i }) {
   return (
     <g transform={`translate(${80 + i * 190} 90)`}>
       <g className="lv-cab">
-        <rect width="170" height="350" rx="4" fill="#ffffff" stroke="#1B1D1F" strokeWidth="2" />
+        <rect width="170" height="350" rx="4" fill="rgba(31,34,37,0.9)" stroke="#E4E7EA" strokeWidth="2" />
         {/* header: meter + lamps */}
         <rect x="12" y="10" width="58" height="32" rx="3" fill="none" stroke="#8A9099" strokeWidth="2" />
         <path d="M20 34 L30 22 L40 30 L52 16 L62 26" fill="none" stroke="#8A9099" strokeWidth="2" strokeLinejoin="round" />
@@ -28,11 +28,11 @@ function Cabinet({ i }) {
           </g>
         ))}
         {/* interior, visible once the door is open */}
-        <rect x="8" y="58" width="154" height="282" fill="#E9EBED" stroke="#C9CED4" strokeWidth="2" />
+        <rect x="8" y="58" width="154" height="282" fill="#121415" stroke="#3a3f45" strokeWidth="2" />
         <path d="M22 70 V328" stroke="#8A9099" strokeWidth="7" strokeLinecap="round" />
         {[72, 154, 236].map((y) => (
           <g key={y}>
-            <rect x="42" y={y} width="108" height="66" rx="3" fill="#F3F4F5" stroke="#9aa0a8" strokeWidth="2" />
+            <rect x="42" y={y} width="108" height="66" rx="3" fill="#1b1e21" stroke="#5b616a" strokeWidth="2" />
             <path d="M42 100 H22" stroke="#8A9099" strokeWidth="3" />
             <rect x="60" y={y + 18} width="26" height="30" rx="2" fill="none" stroke="#8A9099" strokeWidth="2" />
             <rect x="112" y={y + 12} width="22" height="8" rx="2" fill={R} />
@@ -41,7 +41,7 @@ function Cabinet({ i }) {
         ))}
         {/* door — hinged at the left edge */}
         <g className="lv-door">
-          <rect x="0" y="52" width="170" height="298" rx="3" fill="#F3F4F5" stroke="#1B1D1F" strokeWidth="2" />
+          <rect x="0" y="52" width="170" height="298" rx="3" fill="#2b2f33" stroke="#E4E7EA" strokeWidth="2" />
           <rect x="18" y="72" width="92" height="26" rx="2" fill="none" stroke="#8A9099" strokeWidth="2" />
           <path d="M26 85 H100" stroke="#8A9099" strokeWidth="2" />
           <rect x="132" y="170" width="14" height="56" rx="4" fill="#8A9099" />
@@ -74,7 +74,7 @@ export default function LvBoard() {
     tl.to(q('.lv-door'), { scaleX: 0.16, transformOrigin: '0% 50%', duration: 1.2, stagger: 0.35, ease: 'power2.inOut' }, 5.2);
     // 3 — indicator lamps switch on in sequence
     step(2, 7.5);
-    tl.fromTo(q('.lv-lamp'), { fill: '#D5D8DC' }, { fill: (i, t) => t.dataset.color, duration: 0.3, stagger: 0.18 }, 7.5)
+    tl.fromTo(q('.lv-lamp'), { fill: '#2a2d31' }, { fill: (i, t) => t.dataset.color, duration: 0.3, stagger: 0.18 }, 7.5)
       .fromTo(q('.lv-glow'), { opacity: 0 }, { opacity: 0.35, duration: 0.4, stagger: 0.18 }, 7.5)
       .to({}, { duration: 1 });
   });
@@ -94,7 +94,7 @@ export default function LvBoard() {
           {STEPS.map((s, i) => (
             <li key={s} className="lv-step flex items-center gap-3">
               <span className="display text-signal">0{i + 1}</span>
-              <span className="kicker text-charcoal">{s}</span>
+              <span className="kicker text-white">{s}</span>
             </li>
           ))}
         </ol>

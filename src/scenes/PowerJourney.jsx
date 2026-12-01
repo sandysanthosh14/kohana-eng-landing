@@ -113,7 +113,7 @@ export default function PowerJourney() {
     <section id="journey" ref={root} className="relative flex h-[100svh] min-h-[620px] flex-col justify-center overflow-hidden bg-mist pb-6 pl-9 pr-5 pt-24 md:px-20">
       <div className="jr-copy mb-2 max-w-2xl md:mb-8">
         <p className="kicker mb-2 text-signal md:mb-3">The power journey</p>
-        <h2 className="display text-[clamp(1.8rem,4.6vw,4rem)] text-charcoal">Follow the power. We work at every stage.</h2>
+        <h2 data-reveal className="display text-[clamp(1.8rem,4.6vw,4rem)] text-charcoal">Follow the power. We work at every stage.</h2>
       </div>
       <div className="relative min-h-0 flex-1 md:flex-none">
         <Diagram />

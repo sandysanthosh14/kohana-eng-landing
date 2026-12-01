@@ -50,7 +50,7 @@ export default function Projects() {
     <section id="projects" ref={root} className="bg-white px-5 py-24 pl-9 md:px-20 md:py-32">
       <div className="mx-auto max-w-6xl">
         <p className="kicker mb-3 text-signal">Projects</p>
-        <h2 className="display max-w-3xl text-[clamp(2.2rem,5vw,4.5rem)] text-charcoal">Work we have switched on.</h2>
+        <h2 data-reveal className="display max-w-3xl text-[clamp(2.2rem,5vw,4.5rem)] text-charcoal">Work we have switched on.</h2>
         <div className="mt-12 grid auto-rows-[220px] gap-4 md:grid-cols-4 md:auto-rows-[200px]">
           {TILES.map(([l, span], i) => (
             <div key={l} className={`pj-tile overflow-hidden rounded-2xl ${span}`}>

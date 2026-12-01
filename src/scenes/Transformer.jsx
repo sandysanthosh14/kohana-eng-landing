@@ -27,7 +27,7 @@ const Bushing = ({ x, top = 70, base = 240 }) => {
 function TransformerArt() {
   return (
     <svg viewBox="0 0 900 520" className="block h-auto w-full" role="img" aria-label="Line illustration of a high-voltage power transformer with bushings, conservator, tank and cooling radiators">
-      <g className="xf-art" fill="#ffffff" stroke="#1B1D1F" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+      <g className="xf-art" fill="rgba(20,22,23,0.72)" stroke="#E4E7EA" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
         <g transform="translate(40 0)">
           <path d="M30 470 H740" stroke="#8A9099" opacity=".5" fill="none" />
           <rect x="150" y="440" width="560" height="16" rx="3" />
