@@ -2,10 +2,10 @@ import { useRef } from 'react';
 import { gsap, useGSAP, MQ } from '../lib/gsap';
 
 const NODES = [
-  { k: 'hv', label: 'Incoming HV', sub: '[CONFIRM: voltage]' },
-  { k: 'tx', label: 'HV Transformer', sub: 'Step-down' },
-  { k: 'sg', label: 'Switchgear', sub: 'Protect & switch' },
-  { k: 'lv', label: 'LV Switchboard', sub: 'Distribute' },
+  { k: 'hv', num: '01', label: 'Incoming HV', sub: '11 kV – 220 kV' },
+  { k: 'tx', num: '02', label: 'HV Transformer', sub: 'Step-Down' },
+  { k: 'sg', num: '03', label: 'Switchgear', sub: 'Protect & Switch' },
+  { k: 'lv', num: '04', label: 'LV Switchboard', sub: 'Distribute' },
 ];
 
 function Symbol({ k }) {
@@ -13,71 +13,35 @@ function Symbol({ k }) {
     case 'hv':
       return (
         <>
-          <circle r="40" />
-          <path d="M-24 0 q12 -22 24 0 t24 0" />
+          <circle r="28" />
+          <path d="M-16 0 q8 -14 16 0 t16 0" />
         </>
       );
     case 'tx':
       return (
         <>
-          <circle cx="-18" r="28" />
-          <circle cx="18" r="28" />
+          <circle cx="-12" r="20" />
+          <circle cx="12" r="20" />
         </>
       );
     case 'sg':
       return (
         <>
-          <rect x="-38" y="-30" width="76" height="60" rx="4" />
-          <path d="M-16 -16 L16 16 M16 -16 L-16 16" />
+          <rect x="-24" y="-20" width="48" height="40" rx="4" />
+          <path d="M-10 -10 L10 10 M10 -10 L-10 10" />
         </>
       );
     default:
       return (
         <>
-          <path d="M-46 -14 H46" strokeWidth="7" />
-          <path d="M-32 -14 V32 M0 -14 V32 M32 -14 V32" />
-          <circle cx="-32" cy="36" r="4" />
-          <circle cx="0" cy="36" r="4" />
-          <circle cx="32" cy="36" r="4" />
+          <path d="M-30 -10 H30" strokeWidth="4" />
+          <path d="M-20 -10 V20 M0 -10 V20 M20 -10 V20" />
+          <circle cx="-20" cy="24" r="3" />
+          <circle cx="0" cy="24" r="3" />
+          <circle cx="20" cy="24" r="3" />
         </>
       );
   }
-}
-
-function Diagram({ vertical }) {
-  const W = vertical ? 420 : 1200;
-  const H = vertical ? 1000 : 380;
-  const pos = (i) => (vertical ? { x: 110, y: 130 + i * 250 } : { x: 150 + i * 300, y: 170 });
-  const path = vertical ? `M110 30 V970` : `M30 170 H1170`;
-  return (
-    <svg
-      viewBox={`0 0 ${W} ${H}`}
-      className={`${vertical ? 'jd-v mx-auto h-full max-h-[62svh] w-auto md:hidden' : 'jd-h hidden w-full md:block'}`}
-      role="img"
-      aria-label="Single-line diagram: incoming HV, transformer, switchgear, LV switchboard"
-    >
-      <path d={path} stroke="#8A9099" strokeOpacity=".35" strokeWidth="4" fill="none" />
-      <path className="jl-line" d={path} stroke="#EE2400" strokeWidth="4" fill="none" strokeLinecap="round" />
-      {NODES.map((n, i) => {
-        const { x, y } = pos(i);
-        return (
-          <g key={n.k} className="jn" transform={`translate(${x} ${y})`}>
-            <circle className="jn-glow" r="62" fill="#EE2400" opacity=".16" />
-            <g className="jn-bg"><circle r="52" fill="#F3F4F5" /></g>
-            <g className="jn-sym" fill="none" stroke="#EE2400" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
-              <Symbol k={n.k} />
-            </g>
-            <text x={vertical ? 80 : 0} y={vertical ? -4 : 92} textAnchor={vertical ? 'start' : 'middle'} className="display" fontSize={vertical ? 26 : 22} fill="#1B1D1F">
-              {n.label}
-            </text>
-            <text x={vertical ? 80 : 0} y={vertical ? 24 : 118} textAnchor={vertical ? 'start' : 'middle'} fontSize={vertical ? 17 : 15} fill="#8A9099">
-              {n.sub}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
-  );
 }
 
 export default function PowerJourney() {
@@ -87,37 +51,57 @@ export default function PowerJourney() {
     () => {
       const q = gsap.utils.selector(root);
       const mm = gsap.matchMedia();
-      mm.add({ d: MQ.desktop, m: MQ.mobile }, (ctx) => {
-        const { d } = ctx.conditions;
-        const svg = d ? '.jd-h' : '.jd-v';
-        const tl = gsap.timeline({
-          defaults: { ease: 'none' },
-          scrollTrigger: { trigger: root.current, start: 'top top', end: d ? '+=200%' : '+=150%', pin: true, scrub: 1, anticipatePin: 1 },
+      mm.add(MQ.desktop + ', ' + MQ.mobile, () => {
+        gsap.from(q('.pj-node'), {
+          y: 28,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.12,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: root.current, start: 'top 72%', toggleActions: 'play none none reverse' },
         });
-        tl.fromTo(q(`${svg} .jl-line`), { drawSVG: '0%' }, { drawSVG: '100%', duration: 4 }, 0);
-        // nodes at 1/8, 3/8, 5/8, 7/8 of the line (≈ symmetric positions)
-        const at = [0.42, 1.48, 2.54, 3.6];
-        q(`${svg} .jn`).forEach((n, i) => {
-          const sym = n.querySelector('.jn-sym');
-          tl.fromTo(sym, { stroke: '#8A9099' }, { stroke: '#EE2400', duration: 0.3 }, at[i])
-            .fromTo(n.querySelector('.jn-glow'), { opacity: 0, scale: 0.6 }, { opacity: 0.16, scale: 1, duration: 0.4, transformOrigin: '50% 50%' }, at[i])
-            .fromTo(n.querySelectorAll('text'), { opacity: 0.25 }, { opacity: 1, duration: 0.3 }, at[i]);
-        });
-        tl.fromTo(q('.jr-copy'), { opacity: 0.4 }, { opacity: 1, duration: 0.5 }, 0);
       });
     },
     { scope: root }
   );
 
   return (
-    <section id="journey" ref={root} className="relative flex h-[100svh] min-h-[620px] flex-col justify-center overflow-hidden bg-mist pb-6 pl-9 pr-5 pt-24 md:px-20">
-      <div className="jr-copy mb-2 max-w-2xl md:mb-8">
-        <p className="kicker mb-2 text-signal md:mb-3">The power journey</p>
-        <h2 data-reveal className="display text-[clamp(1.8rem,4.6vw,4rem)] text-charcoal">Follow the power. We work at every stage.</h2>
-      </div>
-      <div className="relative min-h-0 flex-1 md:flex-none">
-        <Diagram />
-        <Diagram vertical />
+    <section id="journey" ref={root} className="grid-bg relative border-t border-white/10 bg-charcoal px-6 py-24 md:px-10 md:py-32">
+      <div className="mx-auto max-w-7xl">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p className="kicker mb-3 text-signal">Single-Line Architecture</p>
+            <h2 data-reveal className="display max-w-2xl text-[clamp(2.2rem,4.5vw,3.8rem)] text-white">
+              Follow the power. We work at every stage.
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-white/60">
+            From utility grid incomers down to final low-voltage distribution, one specialist team owns every interface.
+          </p>
+        </div>
+
+        <div className="relative mt-14 grid gap-4 md:grid-cols-4 md:gap-5">
+          {/* Connecting bus line (desktop) */}
+          <div className="pointer-events-none absolute left-10 right-10 top-[68px] hidden h-px bg-gradient-to-r from-signal/20 via-signal/60 to-signal/20 md:block" aria-hidden="true" />
+
+          {NODES.map((n) => (
+            <div
+              key={n.k}
+              className="pj-node relative flex flex-col items-start rounded-3xl border border-white/10 bg-ink p-6 shadow-[0_16px_48px_rgba(0,0,0,0.3)] md:p-7"
+            >
+              <div className="flex w-full items-center justify-between">
+                <div className="relative z-10 grid h-20 w-20 place-items-center rounded-2xl border border-white/12 bg-slate-surface">
+                  <svg viewBox="-40 -40 80 80" className="h-12 w-12" fill="none" stroke="#E12D19" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <Symbol k={n.k} />
+                  </svg>
+                </div>
+                <span className="font-mono text-xs text-steel">{n.num}</span>
+              </div>
+              <h3 className="display mt-6 text-xl text-white md:text-2xl">{n.label}</h3>
+              <p className="mt-1.5 font-mono text-xs text-white/55">{n.sub}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

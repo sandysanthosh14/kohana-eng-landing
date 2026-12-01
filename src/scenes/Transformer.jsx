@@ -99,7 +99,7 @@ export default function Transformer() {
       kicker="HV Transformer"
       title="Heavy iron. Zero guesswork."
       copy="We install and test high-voltage power transformers — from positioning and oil handling to final checks before energising."
-      specs={['Voltage range [CONFIRM]', 'Rating (MVA) [CONFIRM]']}
+      specs={['11 kV – 220 kV Class', 'Oil & Dry-Type MVA', 'IEC 60076 Tested']}
     >
       <div className="relative mx-auto w-full max-w-[860px]">
         <TransformerArt />

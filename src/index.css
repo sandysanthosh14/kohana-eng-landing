@@ -1,21 +1,58 @@
 @import "tailwindcss";
 
 @theme {
-  --color-charcoal: #1b1d1f;
-  --color-ink: #141617;
-  --color-signal: #ee2400;
-  --color-steel: #8a9099;
-  --color-mist: #f3f4f5;
-  --font-display: "Exo 2", system-ui, sans-serif;
+  --color-charcoal: #08090c;
+  --color-ink: #0e1116;
+  --color-slate-surface: #151922;
+  --color-signal: #e12d19;
+  --color-ember: #ff5a36;
+  --color-steel: #868e9a;
+  --color-mist: #f4f4f1;
+  --color-ivory: #fafaf8;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-html { background: #ffffff; overflow-x: clip; }
-body { font-family: var(--font-sans); color: #1b1d1f; background: #fff; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+html {
+  background: #08090c;
+  overflow-x: clip;
+}
 
-.display { font-family: var(--font-display); font-style: italic; font-weight: 800; line-height: 0.95; text-transform: uppercase; letter-spacing: -0.005em; }
-.kicker { font-family: var(--font-display); font-style: italic; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; font-size: 0.75rem; }
-.placeholder-tag { font-family: var(--font-sans); font-size: 0.7rem; letter-spacing: 0.04em; border: 1px dashed currentColor; border-radius: 4px; padding: 0.1rem 0.4rem; opacity: 0.75; }
+body {
+  font-family: var(--font-sans);
+  color: #f5f5f3;
+  background: #08090c;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+.spec-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(8px);
+  border-radius: 9999px;
+  padding: 0.35rem 0.85rem;
+}
 
 /* Lenis */
 html.lenis, html.lenis body { height: auto; }
@@ -24,22 +61,22 @@ html.lenis, html.lenis body { height: auto; }
 
 .grid-bg {
   background-image:
-    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
-:focus-visible { outline: 2px solid #ee2400; outline-offset: 3px; }
+.noise-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:focus-visible { outline: 2px solid #e12d19; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 
-.outline-num { font-family: var(--font-display); font-style: italic; font-weight: 900; line-height: 0.8; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,0.14); user-select: none; }
-[data-reveal] { padding-bottom: 0.12em; }
-.cursor-dot, .cursor-ring { position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; border-radius: 9999px; }
-.cursor-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: #ee2400; }
-.cursor-ring { width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 1.5px solid rgba(238,36,0,0.7); }
-
-.outline-num { font-family: var(--font-display); font-style: italic; font-weight: 900; line-height: 0.8; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,0.14); user-select: none; }
-[data-reveal] { padding-bottom: 0.12em; }
-.cursor-dot, .cursor-ring { position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; border-radius: 9999px; }
-.cursor-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: #ee2400; }
-.cursor-ring { width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 1.5px solid rgba(238,36,0,0.7); }
+[data-reveal] { padding-bottom: 0.1em; }

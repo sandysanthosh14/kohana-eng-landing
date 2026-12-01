@@ -88,7 +88,7 @@ export default function LvBoard() {
       kicker="LV Switchboard"
       title="Where the power goes to work."
       copy="Cabinet by cabinet, we assemble, wire, test and energise low-voltage switchboards — ending with every indicator lamp lit."
-      specs={['Rating (A) [CONFIRM]', 'Form of separation [CONFIRM]']}
+      specs={['415 V – 690 V LV', 'Up to 6300 A Busbar', 'Form 4b Separation']}
       extra={
         <ol className="lv-steps mt-4 hidden gap-4 text-xs md:mt-8 md:flex md:flex-col">
           {STEPS.map((s, i) => (

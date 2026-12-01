@@ -1,32 +1,27 @@
 import { useRef, useState } from 'react';
 import { gsap, useGSAP, MQ } from '../lib/gsap';
-import Magnetic from '../components/Magnetic';
 
-const ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT; // e.g. Formspree / Web3Forms / your own API
+const ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT;
 
 const field =
-  'w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white placeholder:text-white/40 focus:border-signal focus:outline-none';
+  'w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/35 transition-colors focus:border-signal focus:bg-white/[0.06] focus:outline-none';
 
 export default function Contact() {
   const root = useRef();
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | demo | error
+  const [status, setStatus] = useState('idle');
 
   useGSAP(
     () => {
-      const q = gsap.utils.selector(root);
       const mm = gsap.matchMedia();
       mm.add(MQ.desktop + ', ' + MQ.mobile, () => {
-        // All the lights turn on as the power line arrives.
-        const tl = gsap.timeline({
-          defaults: { ease: 'none' },
-          scrollTrigger: { trigger: root.current, start: 'top 75%', end: 'top 5%', scrub: 1 },
+        gsap.from(gsap.utils.selector(root)('.ct-item'), {
+          y: 28,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: root.current, start: 'top 75%', toggleActions: 'play none none reverse' },
         });
-        tl.fromTo(q('.ct-lit'), { opacity: 0.12 }, { opacity: 1, duration: 1, stagger: 0.08 }, 0)
-          .fromTo(q('.ct-lamp'), { fill: '#2a2d31' }, { fill: '#FFF3D6', duration: 0.4, stagger: 0.12 }, 0)
-          .fromTo(q('.ct-lamp-glow'), { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: 0.12 }, 0)
-          .fromTo(q('.ct-glow'), { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 1.5 }, 0)
-          .fromTo(q('.ct-wire'), { scaleX: 0 }, { scaleX: 1, duration: 1.2, transformOrigin: '0% 50%' }, 0.8)
-          .fromTo(q('.ct-btn-ring'), { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4 }, 2);
       });
     },
     { scope: root }
@@ -52,37 +47,31 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" ref={root} className="relative overflow-hidden bg-charcoal px-5 pb-12 pl-9 pt-24 text-white md:px-20 md:pt-32">
-      <div className="ct-glow pointer-events-none absolute left-1/2 top-0 h-[70%] w-[120%] -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,rgba(255,243,214,0.16),transparent_65%)]" />
-      <svg className="absolute inset-x-0 top-0 h-6 w-full" viewBox="0 0 800 24" preserveAspectRatio="none" aria-hidden="true">
-        {Array.from({ length: 8 }, (_, i) => (
-          <g key={i}>
-            <rect className="ct-lamp-glow" x={30 + i * 98} y="2" width="76" height="20" rx="10" fill="#FFF3D6" opacity=".25" />
-            <rect className="ct-lamp" x={36 + i * 98} y="6" width="64" height="8" rx="4" fill="#FFF3D6" />
-          </g>
-        ))}
-      </svg>
+    <section id="contact" ref={root} className="relative overflow-hidden border-t border-white/10 bg-charcoal px-6 pb-12 pt-24 text-white md:px-10 md:pt-32">
+      <div className="pointer-events-none absolute left-1/2 top-0 h-[55%] w-[110%] -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,rgba(225,45,25,0.12),transparent_65%)]" />
 
-      <div className="relative mx-auto grid max-w-6xl gap-12 md:grid-cols-2">
-        <div>
-          <p className="ct-lit kicker mb-3 text-signal">Contact</p>
-          <h2 data-reveal className="ct-lit display text-[clamp(2.4rem,6vw,5.5rem)]">Let's switch it on.</h2>
-          <p className="ct-lit mt-5 max-w-md text-white/70">Tell us about your site, equipment and timeline. An engineer will get back to you.</p>
-          <dl className="ct-lit mt-10 grid gap-5 text-sm">
+      <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.15fr]">
+        <div className="ct-item">
+          <p className="kicker mb-3 text-signal">Start a Project</p>
+          <h2 data-reveal className="display text-[clamp(2.4rem,5.2vw,4.6rem)]">Let's switch it on.</h2>
+          <p className="mt-5 max-w-md text-sm leading-relaxed text-white/65 md:text-base">
+            Share your site location, voltage class, equipment scope, and target timeline. An engineering lead will respond promptly.
+          </p>
+          <dl className="mt-10 grid gap-6 text-sm">
             {[
-              ['Phone', '[CONFIRM: phone]'],
-              ['Email', '[CONFIRM: email]'],
-              ['Address', '[CONFIRM: registered / site office address]'],
+              ['Engineering Desk', 'Direct site & tender enquiries'],
+              ['Email', 'enquiry@kohanaengineering.com'],
+              ['Operations', 'Pan-India HV & LV substation sites'],
             ].map(([k, v]) => (
-              <div key={k}>
+              <div key={k} className="border-l-2 border-signal/60 pl-4">
                 <dt className="kicker text-steel">{k}</dt>
-                <dd className="mt-1 text-white/90">{v}</dd>
+                <dd className="mt-1 font-medium text-white/90">{v}</dd>
               </div>
             ))}
           </dl>
         </div>
 
-        <form id="enquiry" onSubmit={onSubmit} className="ct-lit grid gap-4">
+        <form id="enquiry" onSubmit={onSubmit} className="ct-item grid gap-4 rounded-3xl border border-white/10 bg-ink/80 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.45)] backdrop-blur-md md:p-8">
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="grid gap-1.5 text-xs text-steel">
               Name
@@ -90,11 +79,11 @@ export default function Contact() {
             </label>
             <label className="grid gap-1.5 text-xs text-steel">
               Company
-              <input name="company" autoComplete="organization" className={field} placeholder="Company" />
+              <input name="company" autoComplete="organization" className={field} placeholder="Company name" />
             </label>
             <label className="grid gap-1.5 text-xs text-steel">
               Phone
-              <input name="phone" type="tel" autoComplete="tel" className={field} placeholder="+__ ____ ______" />
+              <input name="phone" type="tel" autoComplete="tel" className={field} placeholder="+91 ____ ______" />
             </label>
             <label className="grid gap-1.5 text-xs text-steel">
               Email
@@ -102,41 +91,35 @@ export default function Contact() {
             </label>
           </div>
           <label className="grid gap-1.5 text-xs text-steel">
-            Equipment / project
+            Equipment / Scope
             <select name="equipment" className={field} defaultValue="">
-              <option value="" disabled className="text-black">Select…</option>
-              {['HV transformer', 'Switchgear', 'GIS switchgear', 'LV switchboard', 'Testing only', 'Other'].map((o) => (
+              <option value="" disabled className="text-black">Select equipment or service…</option>
+              {['HV Power Transformer', 'AIS Switchgear', 'GIS Switchgear', 'LV Switchboard / PCC', 'Testing & Commissioning Only', 'Other'].map((o) => (
                 <option key={o} className="text-black">{o}</option>
               ))}
             </select>
           </label>
           <label className="grid gap-1.5 text-xs text-steel">
-            Message
-            <textarea name="message" rows="4" className={field} placeholder="Site location, voltage level, timeline…" />
+            Project Details
+            <textarea name="message" rows="4" className={field} placeholder="Site location, voltage level, MVA/rating, and schedule…" />
           </label>
-          <p role="status" className="min-h-5 text-sm text-white/80">
-            {status === 'sending' && 'Sending…'}
-            {status === 'sent' && 'Thank you — we will be in touch.'}
-            {status === 'demo' && 'Demo mode: the form is not connected to a backend yet, so nothing was sent.'}
-            {status === 'error' && 'Something went wrong. Please call or email us instead.'}
-          </p>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-4">
+            <p role="status" className="text-xs text-white/75">
+              {status === 'sending' && 'Sending enquiry…'}
+              {status === 'sent' && 'Thank you — our engineering team will be in touch.'}
+              {status === 'demo' && 'Demo mode: form endpoint not connected yet.'}
+              {status === 'error' && 'Something went wrong. Please email us directly.'}
+            </p>
+            <button type="submit" className="rounded-full bg-signal px-8 py-3.5 text-sm font-medium text-white shadow-[0_10px_32px_rgba(225,45,25,0.35)] transition-colors hover:bg-ember">
+              Send Enquiry →
+            </button>
+          </div>
         </form>
       </div>
 
-      {/* the power line ends at the CTA */}
-      <div className="relative mx-auto mt-6 flex max-w-6xl items-center md:mt-10">
-        <div className="ct-wire h-[3px] flex-1 bg-signal shadow-[0_0_14px_2px_rgba(238,36,0,0.6)]" />
-        <Magnetic>
-          <button form="enquiry" type="submit" className="ct-lit relative rounded-full bg-signal px-8 py-4 text-sm font-semibold text-white">
-            <span className="ct-btn-ring absolute -inset-2 rounded-full border-2 border-signal/60" aria-hidden="true" />
-            Send enquiry
-          </button>
-        </Magnetic>
-      </div>
-
-      <footer className="relative mx-auto mt-16 flex max-w-6xl flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-steel md:flex-row md:items-center">
-        <img src="/assets/logo.png" alt="Kohana Engineering" className="h-10 w-auto rounded-md bg-white px-3 py-1" />
-        <div><p>© {new Date().getFullYear()} Kohana Engineering Private Limited</p><p className="mt-1 text-[10px] opacity-70">Placeholder photos: Wikimedia Commons — PtiBzh (CC0), Wdwd and Wtshymanski (CC BY-SA 3.0).</p></div>
+      <footer className="relative mx-auto mt-20 flex max-w-7xl flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-steel md:flex-row md:items-center">
+        <img src="/assets/logo.png" alt="Kohana Engineering" className="h-8 w-auto rounded-md bg-white px-2.5 py-0.5" />
+        <p>© {new Date().getFullYear()} Kohana Engineering Private Limited. All rights reserved.</p>
       </footer>
     </section>
   );

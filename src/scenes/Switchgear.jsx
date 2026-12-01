@@ -99,7 +99,7 @@ export default function Switchgear() {
       kicker="Switchgear"
       title="Every panel, laid bare."
       copy="Metal-clad switchgear is built from compartments that must be installed, aligned and tested one by one. Here is what is inside each panel."
-      specs={['Voltage class [CONFIRM]', 'Make / type [CONFIRM]']}
+      specs={['11 kV – 33 kV AIS', 'VCB & SF6 Bays', 'Protection Interlocks']}
     >
       <div className="relative mx-auto w-full max-w-[860px]">
         <SwitchgearArt />

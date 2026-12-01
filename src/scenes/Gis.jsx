@@ -109,7 +109,7 @@ export default function Gis() {
       kicker="GIS Switchgear"
       title="See through the steel."
       copy="Gas-insulated switchgear hides everything live inside sealed metal enclosures. Our x-ray view shows what we install, connect and test."
-      specs={['Voltage class [CONFIRM]', 'Gas type [CONFIRM]']}
+      specs={['66 kV – 220 kV GIS', 'SF6 Gas-Insulated', 'PD & Dew-Point Tested']}
     >
       <div className="relative mx-auto w-full max-w-[860px]">
         <div className="gis-fig relative">

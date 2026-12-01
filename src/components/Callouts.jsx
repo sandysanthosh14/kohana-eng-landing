@@ -16,9 +16,9 @@ export default function Callouts({ vb = [900, 520], items }) {
               transform: `translate(${it.align === 'right' ? '-100%' : '0'}, -50%)`,
             }}
           >
-            <div className={`co-label w-[6.8rem] text-[11px] leading-tight text-white ${it.align === 'right' ? 'pr-2 text-right' : 'pl-2'}`}>
-              <b className="display block text-[12px] tracking-wide">{it.title}</b>
-              <span className="text-steel">{it.sub}</span>
+            <div className={`co-label w-[7.5rem] rounded-md bg-charcoal/70 px-2 py-1 text-[11px] leading-tight text-white backdrop-blur-sm ${it.align === 'right' ? 'text-right' : 'text-left'}`}>
+              <b className="font-display block text-[12px] font-semibold tracking-tight">{it.title}</b>
+              <span className="font-mono text-[10px] text-white/60">{it.sub}</span>
             </div>
           </div>
         ))}

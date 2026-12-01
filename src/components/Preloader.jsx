@@ -24,14 +24,14 @@ export default function Preloader({ onDone }) {
   );
 
   return (
-    <div id="preloader" ref={root} className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-white" aria-hidden="true">
-      <div className="relative w-[min(80vw,540px)]">
+    <div id="preloader" ref={root} className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-charcoal" aria-hidden="true">
+      <div className="relative w-[min(78vw,440px)] rounded-2xl bg-white px-8 py-6 shadow-2xl">
         <img className="pl-logo block w-full" src="/assets/logo.png" alt="" />
         <div className="absolute inset-x-[-50vw] top-1/2 -translate-y-[44%]">
           {[0, 1, 2].map((i) => (
             <div
               key={i}
-              className="pl-line mb-[10px] h-[5px] bg-gradient-to-r from-transparent via-signal to-signal"
+              className="pl-line mb-[9px] h-[2.5px] bg-gradient-to-r from-transparent via-signal to-signal"
               style={{ width: `${100 - i * 8}%`, marginLeft: `${i * 4}%` }}
             />
           ))}
